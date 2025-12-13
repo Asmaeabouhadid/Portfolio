@@ -189,25 +189,119 @@ const Projects = ({ darkMode }) => {
             <motion.div
               key={project.id}
               variants={itemVariants}
-              whileHover={{ y: -8 }}
+              whileHover={{ y: -8, scale: 1.02 }}
               className={`rounded-xl overflow-hidden border transition-all duration-300 ${
                 darkMode
                   ? 'bg-gray-800/60 border-gray-700 hover:border-blue-500'
                   : 'bg-white border-gray-200 shadow-md hover:shadow-lg'
               }`}
             >
-              <div className="relative h-52 overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-                <div
-                  className={`absolute inset-0 bg-gradient-to-t ${
-                    darkMode
-                      ? 'from-gray-900 via-gray-900/50 to-transparent'
-                      : 'from-white via-white/10 to-transparent'
+              {/* Design innovant avec gradient et formes géométriques */}
+              <div className={`relative h-52 overflow-hidden ${
+                darkMode 
+                  ? 'bg-gradient-to-br from-blue-900/40 via-pink-900/30 to-blue-800/40' 
+                  : 'bg-gradient-to-br from-blue-100 via-pink-50 to-blue-100'
+              }`}>
+                {/* Motif géométrique animé */}
+                <div className="absolute inset-0 opacity-20">
+                  <svg className="w-full h-full" viewBox="0 0 400 200" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id={`gradient-${project.id}`} x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor={darkMode ? "#3b82f6" : "#60a5fa"} stopOpacity="0.4" />
+                        <stop offset="50%" stopColor={darkMode ? "#ec4899" : "#f472b6"} stopOpacity="0.3" />
+                        <stop offset="100%" stopColor={darkMode ? "#3b82f6" : "#60a5fa"} stopOpacity="0.4" />
+                      </linearGradient>
+                    </defs>
+                    <motion.path
+                      d="M0,100 Q100,50 200,100 T400,100"
+                      fill="none"
+                      stroke={`url(#gradient-${project.id})`}
+                      strokeWidth="2"
+                      initial={{ pathLength: 0, opacity: 0 }}
+                      whileInView={{ pathLength: 1, opacity: 1 }}
+                      transition={{ duration: 1.5 }}
+                    />
+                    <motion.circle
+                      cx="100"
+                      cy="100"
+                      r="30"
+                      fill={darkMode ? "rgba(59, 130, 246, 0.2)" : "rgba(96, 165, 250, 0.2)"}
+                      initial={{ scale: 0 }}
+                      whileInView={{ scale: 1 }}
+                      transition={{ delay: 0.3, type: "spring" }}
+                    />
+                    <motion.circle
+                      cx="300"
+                      cy="100"
+                      r="25"
+                      fill={darkMode ? "rgba(236, 72, 153, 0.2)" : "rgba(244, 114, 182, 0.2)"}
+                      initial={{ scale: 0 }}
+                      whileInView={{ scale: 1 }}
+                      transition={{ delay: 0.5, type: "spring" }}
+                    />
+                    <motion.polygon
+                      points="200,50 250,100 200,150 150,100"
+                      fill="none"
+                      stroke={darkMode ? "rgba(59, 130, 246, 0.3)" : "rgba(96, 165, 250, 0.3)"}
+                      strokeWidth="2"
+                      initial={{ rotate: 0 }}
+                      whileHover={{ rotate: 45 }}
+                      transition={{ duration: 0.5 }}
+                    />
+                  </svg>
+                </div>
+                
+                {/* Icônes de technologies principales avec effet glassmorphism */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="flex flex-wrap gap-3 justify-center items-center px-4">
+                    {project.technologies.slice(0, 4).map((tech, idx) => (
+                      <motion.div
+                        key={tech}
+                        initial={{ scale: 0, rotate: -180, opacity: 0 }}
+                        whileInView={{ scale: 1, rotate: 0, opacity: 1 }}
+                        whileHover={{ scale: 1.2, rotate: 5, y: -5 }}
+                        transition={{ delay: idx * 0.1, type: "spring", stiffness: 200 }}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold backdrop-blur-md ${
+                          darkMode
+                            ? 'bg-blue-500/20 text-blue-200 border border-blue-400/30 shadow-lg shadow-blue-500/20'
+                            : 'bg-white/80 text-blue-700 border border-blue-200 shadow-lg shadow-blue-200/30'
+                        } transition-all duration-300`}
+                      >
+                        {tech}
+                      </motion.div>
+                    ))}
+                    {project.technologies.length > 4 && (
+                      <motion.div
+                        initial={{ scale: 0, opacity: 0 }}
+                        whileInView={{ scale: 1, opacity: 1 }}
+                        transition={{ delay: 0.4, type: "spring" }}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold backdrop-blur-md ${
+                          darkMode
+                            ? 'bg-pink-500/20 text-pink-200 border border-pink-400/30'
+                            : 'bg-white/80 text-pink-700 border border-pink-200'
+                        } shadow-lg`}
+                      >
+                        +{project.technologies.length - 4}
+                      </motion.div>
+                    )}
+                  </div>
+                </div>
+                
+                {/* Effet de brillance animé */}
+                <motion.div
+                  className={`absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent ${
+                    darkMode ? 'opacity-20' : 'opacity-30'
                   }`}
+                  animate={{
+                    x: ['-100%', '200%'],
+                  }}
+                  transition={{
+                    duration: 3,
+                    repeat: Infinity,
+                    repeatDelay: 2,
+                    ease: "easeInOut",
+                  }}
+                  style={{ width: '50%', transform: 'skewX(-20deg)' }}
                 />
               </div>
               <div className="p-6">

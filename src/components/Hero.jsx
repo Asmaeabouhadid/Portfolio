@@ -39,23 +39,10 @@ const Hero = ({ darkMode }) => {
           transition={{ duration: 0.8 }}
           className="space-y-6"
         >
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
-            className="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-blue-500 shadow-2xl"
-          >
-            <img
-              src={portfolioData.personal.avatar}
-              alt={portfolioData.personal.name}
-              className="w-full h-full object-cover"
-            />
-          </motion.div>
-
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
+            transition={{ delay: 0.2 }}
             className="text-5xl md:text-7xl font-bold"
           >
             Hi, I'm{' '}
@@ -65,7 +52,7 @@ const Hero = ({ darkMode }) => {
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
+            transition={{ delay: 0.3 }}
             className={`text-2xl md:text-3xl ${primaryText}`}
           >
             {portfolioData.personal.title}
@@ -74,7 +61,7 @@ const Hero = ({ darkMode }) => {
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
+            transition={{ delay: 0.4 }}
             className={`text-lg md:text-xl max-w-2xl mx-auto ${secondaryText} whitespace-pre-line`}
           >
             {portfolioData.personal.bio}
@@ -84,7 +71,7 @@ const Hero = ({ darkMode }) => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
+            transition={{ delay: 0.5 }}
             className="flex justify-center space-x-6 pt-4"
           >
             {portfolioData.social.map((social, index) => {
@@ -113,7 +100,7 @@ const Hero = ({ darkMode }) => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7 }}
+            transition={{ delay: 0.6 }}
             className="flex flex-col sm:flex-row gap-4 justify-center pt-8"
           >
             <motion.button
